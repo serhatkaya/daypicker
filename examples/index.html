@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DayPicker · JavaScript</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<div class="toolbar">
+  <div><small>SELECTED DATE</small><br><output aria-live="polite"></output></div>
+  <select aria-label="Language" >
+    <option value="en">English</option>
+    <option value="tr">Türkçe</option>
+    <option value="fr">Français</option>
+    <option value="de">Deutsch</option>
+  </select>
+</div>
+<sk-daypicker></sk-daypicker>
+<p>Drag the timeline or select a day</p>
+<script type="module" src="dist/core.js"></script>
+</body>
+</html>

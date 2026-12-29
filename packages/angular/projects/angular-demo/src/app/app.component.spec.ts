@@ -1,11 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { DayPickerComponentModule } from '@serhatkaya/daypicker-angular';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RouterTestingModule],
+      imports: [DayPickerComponentModule],
       declarations: [AppComponent],
     }).compileComponents();
   });
@@ -16,16 +16,13 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have as title 'angular-demo'`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('angular-demo');
-  });
-
-  it('should render title', () => {
+  it('displays the selected date', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, angular-demo');
+    const element: HTMLElement = fixture.nativeElement;
+    element.querySelector('sk-daypicker')!.dispatchEvent(new CustomEvent('selected', { detail: { day: 7 } }));
+    fixture.detectChanges();
+    expect(fixture.componentInstance.day).toBe(7);
+    expect(element.querySelector('output')?.textContent).toBe(fixture.componentInstance.date);
   });
 });

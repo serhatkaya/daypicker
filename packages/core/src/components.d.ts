@@ -45,7 +45,7 @@ export namespace Components {
           * @property {string} CURRENT_MONTH - Mode for displaying days of the current month.
           * @property {string} CUSTOM - Mode for displaying days within a custom date range.
          */
-        "mode": DPMode;
+        "mode"?: DPMode;
         /**
           * Whether quick swipe navigation is enabled.
           * @prop {boolean} [quickSwipeEnabled]

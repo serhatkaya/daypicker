@@ -1,11 +1,11 @@
 {
   "name": "@serhatkaya/daypicker-vue",
-  "version": "1.0.1",
+  "version": "1.0.4",
   "description": "Vue 3 DayPicker Component",
   "author": "serhatkaya <serhatkaya.sr@gmail.com>",
   "homepage": "https://github.com/serhatkaya/daypicker#readme",
   "license": "ISC",
-  "main": "dist/index.js",
+  "main": "./dist/index.mjs",
   "directories": {
     "lib": "lib",
     "test": "__tests__"
@@ -21,12 +21,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "githttps://github.com/serhatkaya/daypicker.git"
+    "url": "git+https://github.com/serhatkaya/daypicker.git"
   },
   "scripts": {
-    "test": "echo \"Error: run tests from root\" && exit 1",
-    "build": "npm run tsc",
-    "tsc": "tsc -p . --outDir ./dist"
+    "build": "tsc -p . --emitDeclarationOnly && esbuild lib/index.ts --bundle --packages=external --format=esm --outfile=dist/index.mjs"
   },
   "bugs": {
     "url": "https://github.com/serhatkaya/daypicker/issues"
@@ -38,7 +36,17 @@
     "access": "public"
   },
   "peerDependencies": {
-    "@serhatkaya/daypicker-core": "*"
+    "vue": "^3.4.0"
   },
-  "types": "dist/index.d.ts"
+  "types": "./dist/index.d.ts",
+  "dependencies": {
+    "@serhatkaya/daypicker-core": "1.0.4"
+  },
+  "module": "./dist/index.mjs",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.mjs"
+    }
+  }
 }

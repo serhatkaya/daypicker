@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DayPicker · Framework demos</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5fa;color:#172942;font:16px "Segoe UI",sans-serif}
+main{width:min(900px,94%);margin:6vh auto}
+header,nav,footer{display:flex;align-items:center;gap:12px}
+header{margin-bottom:36px}
+h1{font-size:27px;letter-spacing:-1.2px;margin:0}
+header span{margin-left:auto;color:#5e6e83;font-size:14px}
+nav{gap:4px;margin:0 0 15px;flex-wrap:wrap}
+button{font:600 15px "Segoe UI",sans-serif;color:#4c6179;background:transparent;border:0;border-radius:10px;padding:11px 20px;cursor:pointer}
+button:hover{background:#e5ebf4}
+button[aria-pressed=true]{background:#192d49;color:white}
+article{background:white;border:1px solid #dfe5ef;border-radius:22px;box-shadow:0 10px 35px #0c2d6409;padding:36px 38px 0}
+iframe{border:0;width:100%;height:350px;display:block}
+footer{border-top:1px solid #e8edf3;padding:19px 0;justify-content:space-between}
+code{font-size:14px;color:#38516e;overflow-wrap:anywhere}
+footer button{font-size:13px;padding:9px 14px;background:#eef3ff;color:#244cce}
+@media(max-width:600px){article{padding:20px 14px 0}button{padding:10px;font-size:14px}main{margin:24px auto}header{margin-bottom:20px}iframe{height:365px}code{font-size:12px}}
+</style>
+<main>
+<header><svg width="37" height="37" viewBox="0 0 38 38" fill="none" aria-hidden="true"><rect x="1" y="4" width="36" height="33" rx="10" fill="#244cce"/><path d="M11 2v6M27 2v6M7 14h24M13 24l4 4 8-9" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></svg><h1>DayPicker</h1><span>Framework demos · vVERSION</span></header>
+<nav aria-label="Choose a demo"><button data-key="react">React</button><button data-key="vue">Vue</button><button data-key="angular">Angular</button><button data-key="core">JavaScript</button></nav>
+<article>
+<iframe title="Interactive DayPicker test"></iframe>
+<footer><code></code><button id="copy">Copy</button></footer>
+</article>
+</main>
+<script>
+const apps = APP_DOCUMENTS;
+const command = document.querySelector('code');
+const copy = document.querySelector('#copy');
+function show() {
+  const key = Object.hasOwn(apps,location.hash.slice(1)) ? location.hash.slice(1) : 'react';
+  for(const button of document.querySelectorAll('nav button')){
+    button.setAttribute('aria-pressed',button.dataset.key===key);
+    button.onclick=()=>location.hash=button.dataset.key;
+  }
+  document.querySelector('iframe').srcdoc=apps[key];
+  command.textContent='npm install @serhatkaya/daypicker-'+key;
+  copy.textContent='Copy';
+}
+copy.onclick=async()=>{
+  try {await navigator.clipboard.writeText(command.textContent);copy.textContent='Copied'}
+  catch {window.getSelection().selectAllChildren(command);copy.textContent='Selected'}
+};
+window.onhashchange=show;
+show();
+</script>
+</html>

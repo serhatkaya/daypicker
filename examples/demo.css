@@ -1,0 +1,9 @@
+* { box-sizing: border-box }
+body { margin: 0; color: #172942; font: 16px "Segoe UI", sans-serif }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 28px }
+small { display: inline-block; color: #697687; font-size: 11px; font-weight: 700; letter-spacing: .14em; margin-bottom: 6px }
+output { font-size: clamp(21px, 4.4vw, 34px); letter-spacing: -.04em; font-weight: 650 }
+select { font: inherit; font-size: 14px; border: 1px solid #d9dfe6; background: white; border-radius: 9px; padding: 9px 10px; color: inherit; cursor:pointer }
+sk-daypicker { mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent); --dp-background: #f2f5f8; --dp-active-day-bg: #244cce; --dp-active-day: white; --dp-default-scale-ratio: .76; --dp-active-scale-ratio: .91 }
+p { font-size: 14px; text-align:center; color: #64748b; margin: 23px 0 0 }
+@media(max-width: 500px) { .toolbar { flex-wrap: wrap } select { padding: 7px 5px } }

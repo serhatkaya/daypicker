@@ -1,50 +1,24 @@
-# @serhatkaya/daypicker-angular
+# DayPicker for Angular 16+
 
-| Angular | Typescript |
-| :-----: | :--------: |
-|  >= 16  |   >= 5.1   |
-
-## Setup
-
-`npm install @serhatkaya/daypicker-angular`
-
-Import the module `DayPickerComponentModule`
-
-```typescript
-import { NgModule } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
-import { DayPickerComponentModule } from '@serhatkaya/daypicker-angular';
-import { AppComponent } from './app.component';
-
-@NgModule({
-  declarations: [AppComponent],
-  imports: [BrowserModule, DayPickerComponentModule],
-  providers: [],
-  bootstrap: [AppComponent],
-})
-export class AppModule {}
+```sh
+npm install @serhatkaya/daypicker-angular
 ```
 
-Usage
+Add DayPickerComponentModule to the imports of your standalone component or NgModule. This example uses a standalone component.
 
-```typescript
+```ts
+import { DayPickerComponentModule } from '@serhatkaya/daypicker-angular';
 import { Component } from '@angular/core';
-import { DPCustomDate, SkDaypickerCustomEvent, DPDay } from '@serhatkaya/daypicker-core';
 
 @Component({
+  standalone: true,
+  imports: [DayPickerComponentModule],
   selector: 'app-root',
-  template: `<sk-daypicker (selected)="onSelect($event)" [customDate]="customDate"></sk-daypicker> `,
+  template: '<sk-daypicker (selected)="day = $event.detail.day"></sk-daypicker><output>{{ day }}</output>',
 })
 export class AppComponent {
-  customDate: DPCustomDate = {
-    start: new Date(),
-    end: new Date(2026, 1, 2),
-  };
-
-  onSelect(e: SkDaypickerCustomEvent<DPDay>) {
-    console.log(e.detail);
-  }
+  day = 0;
 }
 ```
 
-See main [documentation](https://github.com/serhatkaya/daypicker) for events & properties.
+The default view shows the current month. Import DPMode and the DPDay, DPOptions and DPCustomDate types from the same package. See the [full API](https://github.com/serhatkaya/daypicker#properties).

@@ -1,4 +1,5 @@
 :host {
+  display: block;
   --dp-black: #222;
   --dp-active-day: #5755fe;
   --dp-next-day: #008dda;

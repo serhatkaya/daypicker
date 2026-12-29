@@ -1,23 +1,30 @@
-# DayPicker Component Core
+# DayPicker
 
-<!-- Auto Generated Below -->
+Install the wrapper for your app. Each wrapper includes the matching core dependency and registers the element automatically.
 
-## Overview
+- [React](https://github.com/serhatkaya/daypicker/tree/main/packages/react-lib) · `npm install @serhatkaya/daypicker-react`
+- [Vue 3](https://github.com/serhatkaya/daypicker/tree/main/packages/vue-lib) · `npm install @serhatkaya/daypicker-vue`
+- [Angular](https://github.com/serhatkaya/daypicker/tree/main/packages/angular) · `npm install @serhatkaya/daypicker-angular`
 
-DayPickerComponent is a custom Stencil component for displaying a day picker.
-It renders a swiper-based interface for selecting days within a specified range.
+## Plain JavaScript with a bundler
 
-The DayPickerComponent is developed with a focus on mobile usage.
+Run `npm install @serhatkaya/daypicker-core` and import the element once in your browser entry point.
 
-![1714477478238](image/readme/1714477478238.png)
+```js
+import '@serhatkaya/daypicker-core/sk-daypicker';
 
-`npm install @serhatkaya/daypicker-core`
+const picker = document.createElement('sk-daypicker');
+picker.addEventListener('selected', event => console.log(event.detail));
+document.body.append(picker);
+```
 
-## Framework Documents
+The picker shows the current month by default. For a custom range, set `mode` to `DPMode.CUSTOM` and pass `customDate` with JavaScript Date values for `start` and `end`. The range includes both dates. When using `config`, replace the object to apply changes. It takes precedence over individual options.
 
-- [Angular Docs](/packages/angular)
-- [Vue Docs](/packages/vue-lib)
-- [React Docs](/packages/react-lib)
+## Local development
+
+Use npm from the repository root. Run `npm ci` and `npm run build:all` to build core, generate the wrappers, and build all four demos. Run `npm test` with Chrome installed (set `CHROME_PATH` for a custom location). Run `npm run demos` to create a standalone gallery at `dist/DayPicker.html`. Open it in your browser to try all four integrations offline. Start an individual framework demo with `npm run dev -w react-app`, `npm run dev -w vue-app`, or `npm start -w angular -- angular-demo`.
+
+Run `npm run pack:all` after building to prepare the four npm archives in `release/`. Maintainers can run `npm run release:npm` after signing in. This publishes core first, then the wrappers, and checks each archive against the registry.
 
 ## Properties
 

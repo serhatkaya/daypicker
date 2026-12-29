@@ -1,32 +1,26 @@
-# DayPicker Component
+# DayPicker for Vue 3.4+
 
-```bash
+```sh
 npm install @serhatkaya/daypicker-vue
 ```
 
-## App bootstrap
+Import the component directly in your single-file component. Existing apps can keep using the SkDayPickerLib plugin.
 
-```typescript
-import './assets/main.css';
-import { SkDayPickerLib } from '@serhatkaya/daypicker-vue';
-
-import { createApp } from 'vue';
-import App from './App.vue';
-
-createApp(App).use(SkDayPickerLib).mount('#app');
-```
-
-## Usage
-
-```typescript
+```vue
 <script setup lang="ts">
-import { SkDaypicker } from '@serhatkaya/daypicker-vue';
+import { SkDaypicker, type DPDay } from '@serhatkaya/daypicker-vue';
+import { ref } from 'vue';
+
+const day = ref(0);
+function select(event: CustomEvent<DPDay>) {
+  day.value = event.detail.day;
+}
 </script>
 
 <template>
-  <SkDaypicker :currentMonth="true" :quickSwipeEnabled="true" />
+  <SkDaypicker @selected="select" />
+  <output>{{ day }}</output>
 </template>
-
 ```
 
-See main [documentation](https://github.com/serhatkaya/daypicker) for events & properties.
+The default view shows the current month. Import DPMode and the DPDay, DPOptions and DPCustomDate types from the same package. See the [full API](https://github.com/serhatkaya/daypicker#properties).

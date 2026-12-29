@@ -1,19 +1,25 @@
 {
   "name": "root",
   "description": "This is mono repo project for DayPicker Component, this package is not published to npm",
-  "private": false,
+  "private": true,
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
-    "build": "lerna run build --stream",
-    "dev": "lerna run --scope='@serhatkaya/daypicker-core' start --stream",
-    "server": "lerna run start-ts --stream",
-    "build:all": "node scripts/build.js"
+    "build": "npm run build -w packages/core && npm run build -w packages/react-lib -w packages/vue-lib -w packages/angular",
+    "build:all": "npm run build && npm run build -w react-app -w vue-app && npm run ng -w angular -- build angular-demo --base-href ./ && npm run build:core-demo",
+    "dev": "npm start -w packages/core",
+    "pack:all": "node scripts/pack.js",
+    "test": "node scripts/smoke.js",
+    "release:npm": "node scripts/publish.js",
+    "build:core-demo": "esbuild examples/core.js --bundle --format=esm --outfile=examples/dist/core.js",
+    "demos": "node scripts/demos.js"
   },
   "devDependencies": {
     "@types/node": "^20.12.7",
     "lerna": "^8.1.2",
-    "typescript": "^5.4.5"
+    "typescript": "^5.4.5",
+    "esbuild": "0.20.1",
+    "puppeteer-core": "21.11.0"
   }
 }

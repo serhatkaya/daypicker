@@ -1,10 +1,5 @@
-import { applyPolyfills, defineCustomElements } from '@serhatkaya/daypicker-core/loader';
-import { Plugin } from 'vue';
+import { defineCustomElement } from '@serhatkaya/daypicker-core/sk-daypicker';
+import type { Plugin } from 'vue';
 
-export const SkDayPickerLib: Plugin = {
-  async install() {
-    applyPolyfills().then(() => {
-      defineCustomElements();
-    });
-  },
-};
+defineCustomElement();
+export const SkDayPickerLib: Plugin = { install: () => defineCustomElement() };

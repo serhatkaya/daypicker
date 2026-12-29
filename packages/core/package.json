@@ -1,6 +1,6 @@
 {
   "name": "@serhatkaya/daypicker-core",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "DaypickerComponent Core",
   "main": "dist/index.cjs.js",
   "module": "dist/index.js",
@@ -10,17 +10,18 @@
   "unpkg": "dist/daypicker-core/daypicker-core.esm.js",
   "exports": {
     ".": {
-      "import": "./dist/daypicker-core/daypicker-core.esm.js",
-      "require": "./dist/daypicker-core/daypicker-core.cjs.js"
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/index.cjs.js"
     },
     "./sk-daypicker": {
-      "import": "./dist/components/sk-daypicker.js",
-      "types": "./dist/components/sk-daypicker.d.ts"
+      "types": "./dist/components/sk-daypicker.d.ts",
+      "import": "./dist/components/sk-daypicker.js"
     },
     "./loader": {
-      "import": "./loader/index.js",
-      "require": "./loader/index.cjs",
-      "types": "./loader/index.d.ts"
+      "types": "./loader/index.d.ts",
+      "import": "./loader/index.mjs",
+      "require": "./loader/index.cjs.js"
     }
   },
   "keywords": [
@@ -40,7 +41,7 @@
     "loader/"
   ],
   "scripts": {
-    "build": "stencil build",
+    "build": "stencil build && node ../../scripts/modules.js",
     "start": "stencil build --dev --watch --serve",
     "test": "stencil test --spec --e2e",
     "test.watch": "stencil test --spec --e2e --watchAll",
@@ -54,12 +55,18 @@
     "@types/jest": "^29.5.6",
     "@types/node": "^16.18.11",
     "jest": "^29.7.0",
-    "jest-cli": "^29.7.0",
-    "puppeteer": "^21.9.0"
+    "jest-cli": "^29.7.0"
   },
   "license": "ISC",
   "dependencies": {
     "swiper": "^11.1.1"
   },
-  "private": false
+  "private": false,
+  "typesVersions": {
+    "*": {
+      "sk-daypicker": [
+        "dist/components/sk-daypicker.d.ts"
+      ]
+    }
+  }
 }

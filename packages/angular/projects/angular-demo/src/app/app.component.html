@@ -1,0 +1,11 @@
+<div class="toolbar">
+  <div><small>SELECTED DATE</small><br><output aria-live="polite">{{ date }}</output></div>
+  <select aria-label="Language" #lang (change)="day = 1; language = lang.value">
+    <option value="en">English</option>
+    <option value="tr">Türkçe</option>
+    <option value="fr">Français</option>
+    <option value="de">Deutsch</option>
+  </select>
+</div>
+<sk-daypicker [language]="language" (selected)="day = $event.detail.day"></sk-daypicker>
+<p>Drag the timeline or select a day</p>

@@ -1,16 +1,13 @@
-import { APP_INITIALIZER, NgModule } from '@angular/core';
-import { defineCustomElements } from '@serhatkaya/daypicker-core/loader';
+import { NgModule } from '@angular/core';
+import { defineCustomElement } from '@serhatkaya/daypicker-core/sk-daypicker';
 import { DIRECTIVES } from './stencil-generated';
 
 @NgModule({
   declarations: [...DIRECTIVES],
   exports: [...DIRECTIVES],
-  providers: [
-    {
-      provide: APP_INITIALIZER,
-      useFactory: () => defineCustomElements,
-      multi: true,
-    },
-  ],
 })
-export class DayPickerComponentModule {}
+export class DayPickerComponentModule {
+  constructor() {
+    defineCustomElement();
+  }
+}

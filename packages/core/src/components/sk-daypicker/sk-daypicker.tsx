@@ -1,19 +1,8 @@
-import { Component, EventEmitter, Host, Prop, State, Element as StencilElement, Event as StencilEvent, h } from '@stencil/core';
+import { Component, EventEmitter, Host, Prop, State, Watch, Element as StencilElement, Event as StencilEvent, h } from '@stencil/core';
 import Swiper from 'swiper';
-import { DP_NEXT_CLASS, DP_STR_FALLBACK_LANG } from '../../constants/constants';
+import { DP_NEXT_CLASS } from '../../constants/constants';
 import { DPCustomDate, DPDay, DPMode, DPOptions, SwiperExt } from '../../types/types.i';
 import { getDays } from '../../utils/utils';
-
-const DP_DEFAULT_OPTIONS: DPOptions = {
-  mode: DPMode.CUSTOM,
-  quickSwipeEnabled: true,
-  language: navigator.language || DP_STR_FALLBACK_LANG,
-  spaceBetween: 20,
-  customDate: {
-    start: new Date(2024, 11, 2),
-    end: new Date(2025, 1, 2),
-  },
-};
 
 /**
  * DayPickerComponent is a custom Stencil component for displaying a day picker.
@@ -31,10 +20,10 @@ const DP_DEFAULT_OPTIONS: DPOptions = {
 export class DayPickerComponent {
   @StencilElement() el!: HTMLElement;
   /** States */
-  @State() protected swiper: SwiperExt;
+  protected swiper: SwiperExt;
   @State() protected timelineArr: DPDay[] = [];
   @State() protected _config: DPOptions;
-  @State() protected prevSlide: Element;
+  protected prevSlide: Element;
 
   /******** Events *********/
   /**
@@ -79,7 +68,7 @@ export class DayPickerComponent {
    * @property {string} CURRENT_MONTH - Mode for displaying days of the current month.
    * @property {string} CUSTOM - Mode for displaying days within a custom date range.
    */
-  @Prop() mode: DPMode;
+  @Prop() mode?: DPMode;
 
   /**
    * Custom date range for the day picker component.
@@ -114,39 +103,56 @@ export class DayPickerComponent {
    */
   @Prop() useDefaults?: boolean;
 
+  private refreshSwiper = false;
+
+  @Watch('config')
+  @Watch('customDate')
+  @Watch('mode')
+  @Watch('language')
+  @Watch('quickSwipeEnabled')
+  @Watch('spaceBetween')
+  @Watch('startFromToday')
+  @Watch('customTemplate')
+  @Watch('useDefaults')
+  updateOptions() {
+    const options = this.config ?? {
+      mode: this.mode ?? DPMode.CURRENT_MONTH,
+      customDate: this.customDate,
+      language: this.language,
+      customTemplate: this.customTemplate,
+      startFromToday: this.startFromToday,
+      spaceBetween: this.spaceBetween,
+      quickSwipeEnabled: this.quickSwipeEnabled ?? this.useDefaults,
+    };
+    this._config = options;
+    this.timelineArr = getDays(options);
+    this.refreshSwiper = !!this.swiper;
+  }
+
   componentWillLoad() {
-    if (this._config) {
-      Object.keys(this.config || {}).forEach(key => (this._config[key] = this.config[key]));
-    } else {
-      this._config = {
-        mode: this.mode,
-        onSelect: v => {
-          this.selected.emit(v);
-        },
-        onInit: () => {
-          this.init.emit();
-        },
-        customDate: this.customDate,
-        language: this.language,
-        customTemplate: this.customTemplate,
-        onNext: day => {
-          this.next.emit(day);
-        },
-        startFromToday: this.startFromToday,
-        spaceBetween: this.spaceBetween,
-        quickSwipeEnabled: this.quickSwipeEnabled,
-      };
-    }
+    this.updateOptions();
+  }
 
-    if (this.useDefaults) {
-      this._config = DP_DEFAULT_OPTIONS;
+  componentDidUpdate() {
+    if (this.refreshSwiper) {
+      this.refreshSwiper = false;
+      this.initSwiper();
     }
+  }
 
-    this.timelineArr = getDays(this._config);
+  disconnectedCallback() {
+    this.swiper?.destroy();
+    this.swiper = null;
+  }
+
+  connectedCallback() {
+    if (this.el.shadowRoot?.querySelector('.swiper') && !this.swiper) this.initSwiper();
   }
 
   componentDidLoad() {
     this.initSwiper();
+    this.init.emit();
+    this._config.onInit?.();
   }
 
   /**
@@ -157,12 +163,13 @@ export class DayPickerComponent {
       this.swiper.destroy();
       this.swiper = null;
     }
+    this.prevSlide = null;
     const container = this.el.shadowRoot.querySelector('.swiper') as HTMLElement;
     const self = this;
     this.swiper = new Swiper(container, {
       slidesPerView: 'auto',
       grabCursor: true,
-      spaceBetween: self._config.spaceBetween && self._config.spaceBetween > 29 ? self._config.spaceBetween : 30,
+      spaceBetween: self._config.spaceBetween ?? 30,
       simulateTouch: true,
       centeredSlides: true,
       edgeSwipeDetection: true,
@@ -179,8 +186,10 @@ export class DayPickerComponent {
           self.releasePreviousSlide();
         },
         activeIndexChange(e) {
-          if (self._config.onSelect) {
-            self._config.onSelect(self.timelineArr[e.activeIndex]);
+          const day = self.timelineArr[e.activeIndex];
+          if (day) {
+            self.selected.emit(day);
+            self._config.onSelect?.(day);
           }
         },
       },
@@ -202,9 +211,8 @@ export class DayPickerComponent {
         el.classList.add(DP_NEXT_CLASS);
         this.prevSlide = el;
 
-        if (this._config.onNext) {
-          this._config.onNext(this.timelineArr[i]);
-        }
+        this.next.emit(this.timelineArr[i]);
+        this._config.onNext?.(this.timelineArr[i]);
       }
     }
   }
@@ -215,6 +223,7 @@ export class DayPickerComponent {
   protected releasePreviousSlide() {
     if (this.prevSlide) {
       this.prevSlide.classList.remove(DP_NEXT_CLASS);
+      this.prevSlide = null;
     }
   }
 

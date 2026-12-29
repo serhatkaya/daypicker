@@ -1,22 +1,15 @@
 import { Component } from '@angular/core';
-import { DPCustomDate } from '@serhatkaya/daypicker-core';
 
 @Component({
   selector: 'app-root',
-  template: `<sk-daypicker [customTemplate]="customTemplate" [quickSwipeEnabled]="true" (selected)="cs($event)" [customDate]="customDate"></sk-daypicker> `,
-  styleUrl: './app.component.css',
+  templateUrl: './app.component.html',
 })
 export class AppComponent {
-  customDate: DPCustomDate = {
-    start: new Date(),
-    end: new Date(2026, 1, 2),
-  };
-  customTemplate = (d: any) => {
-    return 'babake';
-  };
-
-  cs(e: any) {
-    console.log(e);
+  language = 'en';
+  day = 1;
+  now = new Date();
+  get date() {
+    const date = new Date(this.now.getFullYear(), this.now.getMonth(), this.day);
+    return date.toLocaleDateString(this.language, { dateStyle: 'long' });
   }
-  title = 'angular-demo';
 }

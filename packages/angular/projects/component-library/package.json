@@ -1,14 +1,14 @@
 {
   "name": "@serhatkaya/daypicker-angular",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Angular DayPicker Component",
   "peerDependencies": {
-    "@angular/common": "16.x - 17.x",
-    "@angular/core": "16.x - 17.x",
-    "@serhatkaya/daypicker-core": ">=1.x",
-    "typescript": ">=5.1"
+    "@angular/common": ">=16",
+    "@angular/core": ">=16",
+    "rxjs": "^6.5.3 || ^7.4.0"
   },
   "dependencies": {
+    "@serhatkaya/daypicker-core": "1.0.4",
     "tslib": "^2.3.0"
   },
   "keywords": [
@@ -21,11 +21,14 @@
   "private": false,
   "repository": {
     "type": "git",
-    "url": "githttps://github.com/serhatkaya/daypicker.git"
+    "url": "git+https://github.com/serhatkaya/daypicker.git"
   },
   "bugs": {
     "url": "https://github.com/serhatkaya/daypicker/issues"
   },
   "homepage": "https://github.com/serhatkaya/daypicker#readme",
-  "license": "ISC"
+  "license": "ISC",
+  "publishConfig": {
+    "access": "public"
+  }
 }
