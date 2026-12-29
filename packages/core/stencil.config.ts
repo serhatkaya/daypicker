@@ -1,6 +1,5 @@
 import { angularOutputTarget } from '@stencil/angular-output-target';
 import { Config } from '@stencil/core';
-import { reactOutputTarget } from '@stencil/react-output-target';
 import { apiSpecGenerator } from './scripts/api-spec-generator';
 import { vueOutputTarget } from '@stencil/vue-output-target';
 
@@ -32,10 +31,6 @@ export const config: Config = {
       directivesProxyFile: '../angular/projects/component-library/src/lib/stencil-generated/components.ts',
       directivesArrayFile: '../angular/projects/component-library/src/lib/stencil-generated/index.ts',
     }),
-    reactOutputTarget({
-      componentCorePackage,
-      proxiesFile: '../react-lib/lib/components/stencil-generated/index.ts',
-    }),
     vueOutputTarget({
       componentCorePackage,
       proxiesFile: '../vue-lib/lib/components.ts',
@@ -44,7 +39,4 @@ export const config: Config = {
       file: 'api.txt',
     }) as any,
   ],
-  testing: {
-    browserHeadless: 'new',
-  },
 };

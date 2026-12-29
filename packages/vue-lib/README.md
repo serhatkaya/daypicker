@@ -1,4 +1,6 @@
-# DayPicker for Vue 3.4+
+# DayPicker for Vue 3.4.38+
+
+![DayPicker swipe and date selection](https://raw.githubusercontent.com/serhatkaya/daypicker/main/image/readme/daypicker.gif)
 
 ```sh
 npm install @serhatkaya/daypicker-vue

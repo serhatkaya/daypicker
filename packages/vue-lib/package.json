@@ -1,6 +1,6 @@
 {
   "name": "@serhatkaya/daypicker-vue",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "description": "Vue 3 DayPicker Component",
   "author": "serhatkaya <serhatkaya.sr@gmail.com>",
   "homepage": "https://github.com/serhatkaya/daypicker#readme",
@@ -11,7 +11,9 @@
     "test": "__tests__"
   },
   "files": [
-    "dist"
+    "dist/index.mjs",
+    "dist/index.d.ts",
+    "dist/plugin.d.ts"
   ],
   "keywords": [
     "timeline",
@@ -30,17 +32,18 @@
     "url": "https://github.com/serhatkaya/daypicker/issues"
   },
   "devDependencies": {
-    "vue": "^3.4.26"
+    "vue": "^3.5.48"
   },
   "publishConfig": {
     "access": "public"
   },
   "peerDependencies": {
-    "vue": "^3.4.0"
+    "vue": "^3.4.38"
   },
   "types": "./dist/index.d.ts",
   "dependencies": {
-    "@serhatkaya/daypicker-core": "1.0.4"
+    "@serhatkaya/daypicker-core": "1.1.0",
+    "@stencil/vue-output-target": "^0.15.2"
   },
   "module": "./dist/index.mjs",
   "exports": {

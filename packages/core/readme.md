@@ -1,5 +1,7 @@
 # DayPicker
 
+![DayPicker swipe and date selection](https://raw.githubusercontent.com/serhatkaya/daypicker/main/image/readme/daypicker.gif)
+
 Install the wrapper for your app. Each wrapper includes the matching core dependency and registers the element automatically.
 
 - [React](https://github.com/serhatkaya/daypicker/tree/main/packages/react-lib) · `npm install @serhatkaya/daypicker-react`

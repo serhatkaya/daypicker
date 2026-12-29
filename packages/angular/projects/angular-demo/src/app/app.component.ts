@@ -1,6 +1,9 @@
+import { DayPickerComponentModule } from '@serhatkaya/daypicker-angular';
 import { Component } from '@angular/core';
 
 @Component({
+  standalone: true,
+  imports: [DayPickerComponentModule],
   selector: 'app-root',
   templateUrl: './app.component.html',
 })

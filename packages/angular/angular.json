@@ -10,9 +10,12 @@
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
-            "project": "projects/component-library/ng-package.json"
+            "outputPath": "dist/@serhatkaya/daypicker-angular",
+            "allowedNonPeerDependencies": [
+              "^@serhatkaya/daypicker-core$"
+            ]
           },
           "configurations": {
             "production": {
@@ -23,13 +26,6 @@
             }
           },
           "defaultConfiguration": "production"
-        },
-        "test": {
-          "builder": "@angular-devkit/build-angular:karma",
-          "options": {
-            "tsConfig": "projects/component-library/tsconfig.spec.json",
-            "polyfills": ["zone.js", "zone.js/testing"]
-          }
         }
       }
     },
@@ -51,15 +47,22 @@
       "prefix": "app",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-angular:application",
+          "builder": "@angular/build:application",
           "options": {
             "outputPath": "dist/angular-demo",
             "index": "projects/angular-demo/src/index.html",
             "browser": "projects/angular-demo/src/main.ts",
-            "polyfills": ["zone.js"],
+            "polyfills": [
+              "zone.js"
+            ],
             "tsConfig": "projects/angular-demo/tsconfig.app.json",
-            "assets": ["projects/angular-demo/src/favicon.ico", "projects/angular-demo/src/assets"],
-            "styles": ["projects/angular-demo/src/styles.css"],
+            "assets": [
+              "projects/angular-demo/src/favicon.ico",
+              "projects/angular-demo/src/assets"
+            ],
+            "styles": [
+              "projects/angular-demo/src/styles.css"
+            ],
             "scripts": []
           },
           "configurations": {
@@ -87,7 +90,7 @@
           "defaultConfiguration": "production"
         },
         "serve": {
-          "builder": "@angular-devkit/build-angular:dev-server",
+          "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
               "buildTarget": "angular-demo:build:production"
@@ -99,19 +102,15 @@
           "defaultConfiguration": "development"
         },
         "extract-i18n": {
-          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "builder": "@angular/build:extract-i18n",
           "options": {
             "buildTarget": "angular-demo:build"
           }
         },
         "test": {
-          "builder": "@angular-devkit/build-angular:karma",
+          "builder": "@angular/build:unit-test",
           "options": {
-            "polyfills": ["zone.js", "zone.js/testing"],
-            "tsConfig": "projects/angular-demo/tsconfig.spec.json",
-            "assets": ["projects/angular-demo/src/favicon.ico", "projects/angular-demo/src/assets"],
-            "styles": ["projects/angular-demo/src/styles.css"],
-            "scripts": []
+            "tsConfig": "projects/angular-demo/tsconfig.spec.json"
           }
         }
       }

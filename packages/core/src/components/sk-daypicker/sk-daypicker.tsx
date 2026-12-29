@@ -14,7 +14,7 @@ import { getDays } from '../../utils/utils';
  */
 @Component({
   tag: 'sk-daypicker',
-  styleUrls: ['./../../../../../node_modules/swiper/swiper.min.css', 'sk-daypicker.css'],
+  styleUrls: ['swiper.css', 'sk-daypicker.css'],
   shadow: true,
 })
 export class DayPickerComponent {
@@ -174,7 +174,6 @@ export class DayPickerComponent {
       centeredSlides: true,
       edgeSwipeDetection: true,
       cssMode: self._config.quickSwipeEnabled ? true : false,
-      freeMode: { enabled: self._config.quickSwipeEnabled ? true : false },
       on: {
         sliderMove() {
           const translate = self.swiper.rtlTranslate ? self.swiper.translate : -self.swiper.translate;

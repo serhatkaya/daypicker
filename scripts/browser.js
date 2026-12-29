@@ -11,5 +11,5 @@ module.exports = async function launchBrowser() {
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   ].find(file => file && fs.existsSync(file));
   if (!executablePath) throw Error('Set CHROME_PATH to Chrome or Chromium');
-  return puppeteer.launch({ executablePath, headless: 'new' });
+  return puppeteer.launch({ executablePath, headless: true });
 };

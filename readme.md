@@ -1,5 +1,7 @@
 # DayPicker
 
+![DayPicker swipe and date selection](https://raw.githubusercontent.com/serhatkaya/daypicker/main/image/readme/daypicker.gif)
+
 Install the wrapper for your app. Each wrapper includes the matching core dependency and registers the element automatically.
 
 - [React](https://github.com/serhatkaya/daypicker/tree/main/packages/react-lib) · `npm install @serhatkaya/daypicker-react`
@@ -22,7 +24,7 @@ The picker shows the current month by default. For a custom range, set `mode` to
 
 ## Local development
 
-Use npm from the repository root. Run `npm ci` and `npm run build:all` to build core, generate the wrappers, and build all four demos. Run `npm test` with Chrome installed (set `CHROME_PATH` for a custom location). Run `npm run demos` to create a standalone gallery at `dist/DayPicker.html`. Open it in your browser to try all four integrations offline. Start an individual framework demo with `npm run dev -w react-app`, `npm run dev -w vue-app`, or `npm start -w angular -- angular-demo`.
+Use Node.js 26 and npm from the repository root. Run `npm ci` and `npm run build:all` to build core, generate the wrappers, and build all four demos. Run `npm test` with Chrome installed (set `CHROME_PATH` for a custom location). Run `npm run demos` to create a standalone gallery at `dist/DayPicker.html`. Open it in your browser to try all four integrations offline. Start an individual framework demo with `npm run dev -w react-app`, `npm run dev -w vue-app`, or `npm start -w angular -- angular-demo`.
 
 Run `npm run pack:all` after building to prepare the four npm archives in `release/`. Maintainers can run `npm run release:npm` after signing in. This publishes core first, then the wrappers, and checks each archive against the registry.
 

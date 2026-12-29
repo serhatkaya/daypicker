@@ -1,14 +1,15 @@
 /* eslint-disable */
 /* tslint:disable */
 /* auto-generated vue proxies */
-import { defineContainer } from './vue-component-lib/utils';
+import { defineContainer, type StencilVueComponent } from '@stencil/vue-output-target/runtime';
 
 import type { JSX } from '@serhatkaya/daypicker-core';
 
 
 
 
-export const SkDaypicker = /*@__PURE__*/ defineContainer<JSX.SkDaypicker>('sk-daypicker', undefined, [
+
+export const SkDaypicker: StencilVueComponent<JSX.SkDaypicker> = /*@__PURE__*/ defineContainer<JSX.SkDaypicker>('sk-daypicker', undefined, [
   'customTemplate',
   'language',
   'mode',
@@ -21,5 +22,8 @@ export const SkDaypicker = /*@__PURE__*/ defineContainer<JSX.SkDaypicker>('sk-da
   'selected',
   'init',
   'next'
+], [
+  'selected',
+  'init',
+  'next'
 ]);
-

@@ -1,6 +1,6 @@
 {
   "name": "@serhatkaya/daypicker-angular",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "description": "Angular DayPicker Component",
   "peerDependencies": {
     "@angular/common": ">=16",
@@ -8,8 +8,8 @@
     "rxjs": "^6.5.3 || ^7.4.0"
   },
   "dependencies": {
-    "@serhatkaya/daypicker-core": "1.0.4",
-    "tslib": "^2.3.0"
+    "@serhatkaya/daypicker-core": "1.1.0",
+    "tslib": "^2.9.1"
   },
   "keywords": [
     "timeline",
@@ -30,5 +30,8 @@
   "license": "ISC",
   "publishConfig": {
     "access": "public"
+  },
+  "exports": {
+    ".": "./src/public-api.ts"
   }
 }

@@ -2,12 +2,20 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "outDir": "./dist",
-    "lib": ["dom", "es2020"],
-    "module": "es2015",
-    "moduleResolution": "node",
+    "lib": [
+      "dom",
+      "es2020"
+    ],
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "target": "es2017",
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "rootDir": "./lib"
   },
-  "include": ["lib"],
-  "exclude": ["node_modules"]
+  "include": [
+    "lib/index.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }

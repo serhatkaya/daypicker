@@ -10,16 +10,16 @@
     "build:all": "npm run build && npm run build -w react-app -w vue-app && npm run ng -w angular -- build angular-demo --base-href ./ && npm run build:core-demo",
     "dev": "npm start -w packages/core",
     "pack:all": "node scripts/pack.js",
-    "test": "node scripts/smoke.js",
+    "test": "vitest run --config vitest.config.mjs && node scripts/smoke.js",
     "release:npm": "node scripts/publish.js",
     "build:core-demo": "esbuild examples/core.js --bundle --format=esm --outfile=examples/dist/core.js",
     "demos": "node scripts/demos.js"
   },
   "devDependencies": {
-    "@types/node": "^20.12.7",
-    "lerna": "^8.1.2",
-    "typescript": "^5.4.5",
-    "esbuild": "0.20.1",
-    "puppeteer-core": "21.11.0"
+    "@types/node": "^26.6.12",
+    "typescript": "~6.0.0",
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.3.0",
+    "vitest": "^5.1.2"
   }
 }

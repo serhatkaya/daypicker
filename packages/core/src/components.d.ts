@@ -184,8 +184,18 @@ declare namespace LocalJSX {
          */
         "useDefaults"?: boolean;
     }
+
+    interface SkDaypickerAttributes {
+        "language": string;
+        "mode": DPMode;
+        "spaceBetween": number;
+        "startFromToday": boolean;
+        "quickSwipeEnabled": boolean;
+        "useDefaults": boolean;
+    }
+
     interface IntrinsicElements {
-        "sk-daypicker": SkDaypicker;
+        "sk-daypicker": Omit<SkDaypicker, keyof SkDaypickerAttributes> & { [K in keyof SkDaypicker & keyof SkDaypickerAttributes]?: SkDaypicker[K] } & { [K in keyof SkDaypicker & keyof SkDaypickerAttributes as `attr:${K}`]?: SkDaypickerAttributes[K] } & { [K in keyof SkDaypicker & keyof SkDaypickerAttributes as `prop:${K}`]?: SkDaypicker[K] };
     }
 }
 export { LocalJSX as JSX };
@@ -200,7 +210,7 @@ declare module "@stencil/core" {
              * @fires init - Event fired when the component is initialized.
              * @fires next - Event fired when navigating to the next day.
              */
-            "sk-daypicker": LocalJSX.SkDaypicker & JSXBase.HTMLAttributes<HTMLSkDaypickerElement>;
+            "sk-daypicker": LocalJSX.IntrinsicElements["sk-daypicker"] & JSXBase.HTMLAttributes<HTMLSkDaypickerElement>;
         }
     }
 }

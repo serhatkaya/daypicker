@@ -1,5 +1,7 @@
 # DayPicker for Angular 16+
 
+![DayPicker swipe and date selection](https://raw.githubusercontent.com/serhatkaya/daypicker/main/image/readme/daypicker.gif)
+
 ```sh
 npm install @serhatkaya/daypicker-angular
 ```
